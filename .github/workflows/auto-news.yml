@@ -1,4 +1,4 @@
-name: Bhavi Bharat Copyright-Free Auto News
+name: theindianstories Copyright-Free Auto News
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bhavibharat-auto-news
+  group: theindianstories-auto-news
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +29,7 @@ jobs:
         run: |
           pip install requests beautifulsoup4 pillow
 
-      - name: Run Bhavi Bharat News Bot
+      - name: Run theindianstories Bot
         env:
           BLOG_ID: ${{ secrets.BLOG_ID }}
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
@@ -43,8 +43,8 @@ jobs:
       - name: Save History and Keepalive
         if: always()
         run: |
-          git config user.name "Bhavi Bharat News Bot"
-          git config user.email "bhavibharat-bot@https://github.com"
+          git config user.name "theindianstories Bot"
+          git config user.email "theindianstories-bot@https://github.com"
           date -u > keepalive.txt
           git add keepalive.txt
           if [ -f posted_urls.json ]; then
